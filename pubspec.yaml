@@ -1,0 +1,55 @@
+name: retail_pos
+description: Multi-tenant retail POS starter
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Database
+  drift: ^2.21.0
+  drift_flutter: ^0.2.7
+  path_provider: ^2.1.5
+
+  # Backend
+  supabase_flutter: ^2.8.0
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation
+  go_router: ^14.8.0
+
+  # Security (installed, wired up later)
+  flutter_secure_storage: ^9.2.4
+  local_auth: ^2.3.0
+  crypto: ^3.0.6
+
+  # Printing (installed, NOT wired up yet)
+  flutter_thermal_printer: ^2.0.0
+
+  # Barcode (installed, NOT wired up yet)
+  mobile_scanner: ^5.2.3
+
+  # Utilities
+  connectivity_plus: ^6.1.1
+  intl: ^0.19.0
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  drift_dev: ^2.21.0
+  build_runner: ^2.4.14
+  riverpod_generator: ^2.6.3
+  riverpod_lint: ^2.6.3
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/apple/projects/**)",
+      "Bash(fvm flutter:*)",
+      "Bash(fvm dart:*)",
+      "Bash(curl -s \"https://pub.dev/api/packages/drift_dev/versions/2.28.1\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) pubspec = data.get\\('pubspec', {}\\) env = pubspec.get\\('environment', {}\\) print\\('drift_dev 2.28.1 SDK constraint:', env.get\\('sdk', 'unknown'\\)\\) \" curl -s \"https://pub.dev/api/packages/drift_dev/versions/2.22.0\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) pubspec = data.get\\('pubspec', {}\\) env = pubspec.get\\('environment', {}\\) print\\('drift_dev 2.22.0 SDK constraint:', env.get\\('sdk', 'unknown'\\)\\) \")",
+      "Bash(curl -s \"https://pub.dev/api/packages/drift_flutter\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) versions = [v['version'] for v in data.get\\('versions', []\\)] print\\('drift_flutter versions:', versions\\) \")",
+      "Bash(curl -s \"https://pub.dev/api/packages/riverpod_generator\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) stable = [v['version'] for v in data.get\\('versions', []\\) if '-' not in v['version']] print\\('riverpod_generator stable versions \\(last 5\\):', stable[-5:]\\) \" curl -s \"https://pub.dev/api/packages/go_router\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) stable = [v['version'] for v in data.get\\('versions', []\\) if '-' not in v['version']] print\\('go_router stable versions \\(last 5\\):', stable[-5:]\\) \")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) stable = [v['version'] for v in data.get\\('versions', []\\) if '-' not in v['version']] print\\('All stable:', stable\\) \" curl -s \"https://pub.dev/api/packages/flutter_riverpod\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) stable = [v['version'] for v in data.get\\('versions', []\\) if '-' not in v['version']] print\\('flutter_riverpod stable \\(last 5\\):', stable[-5:]\\) \")",
+      "Bash(curl -s \"https://pub.dev/api/packages/flutter_riverpod\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) stable = [v['version'] for v in data.get\\('versions', []\\) if '-' not in v['version']] print\\('All stable:', stable\\) \" curl -s \"https://pub.dev/api/packages/riverpod_annotation\")",
+      "Bash(python3 -c \" import sys, json data = json.load\\(sys.stdin\\) stable = [v['version'] for v in data.get\\('versions', []\\) if '-' not in v['version']] print\\('riverpod_annotation stable \\(last 5\\):', stable[-5:]\\) \")"
+    ]
+  }
+}
