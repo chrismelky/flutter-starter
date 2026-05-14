@@ -29,9 +29,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/verify',
         builder: (context, state) {
-          final phone = state.uri.queryParameters['phone'] ?? '';
-          final name = state.uri.queryParameters['name'] ?? '';
-          return VerificationScreen(phone: phone, name: name);
+          final extra = state.extra as Map<String, String>? ?? {};
+          return VerificationScreen(
+            phone: extra['phone'] ?? '',
+            name: extra['name'] ?? '',
+          );
         },
       ),
       GoRoute(
