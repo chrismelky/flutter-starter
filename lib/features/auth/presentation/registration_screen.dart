@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
+import 'package:retail_pos/core/widgets/inputs/inputs.dart';
 import 'package:retail_pos/features/auth/data/auth_repository.dart';
 
 class RegistrationScreen extends ConsumerStatefulWidget {
@@ -21,16 +21,16 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
 
     final values = _formKey.currentState!.value;
     final name = (values['name'] as String).trim();
-    final phone = (values['phone'] as String).trim();
+    final rawPhone = (values['phone'] as String).trim();
+    // Combine country code prefix with the local number from AppPhoneField
+    const countryCode = '+255';
+    final phone = '$countryCode$rawPhone';
 
     setState(() => _isLoading = true);
     try {
       await ref.read(authRepositoryProvider).sendOtp(phone);
       if (mounted) {
-        context.push(
-          '/verify',
-          extra: {'phone': phone, 'name': name},
-        );
+        context.push('/verify', extra: {'phone': phone, 'name': name});
       }
     } catch (e) {
       if (mounted) {
@@ -78,45 +78,16 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               const SizedBox(height: 40),
               FormBuilder(
                 key: _formKey,
-                child: Column(
+                child: const Column(
                   children: [
-                    FormBuilderTextField(
+                    AppTextField(
                       name: 'name',
+                      label: 'Full Name',
+                      prefixIcon: Icons.person_outline,
                       textCapitalization: TextCapitalization.words,
-                      decoration: InputDecoration(
-                        labelText: 'Full Name',
-                        prefixIcon: const Icon(Icons.person_outline),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      validator: FormBuilderValidators.compose([
-                        FormBuilderValidators.required(),
-                        FormBuilderValidators.minLength(2),
-                        FormBuilderValidators.maxLength(50),
-                      ]),
                     ),
-                    const SizedBox(height: 16),
-                    FormBuilderTextField(
-                      name: 'phone',
-                      keyboardType: TextInputType.phone,
-                      initialValue: '+255',
-                      decoration: InputDecoration(
-                        labelText: 'Phone Number',
-                        hintText: '+255XXXXXXXXX',
-                        prefixIcon: const Icon(Icons.phone_outlined),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      validator: FormBuilderValidators.compose([
-                        FormBuilderValidators.required(),
-                        FormBuilderValidators.minLength(9,
-                            errorText: 'Enter a valid phone number'),
-                        FormBuilderValidators.maxLength(15,
-                            errorText: 'Phone number too long'),
-                      ]),
-                    ),
+                    SizedBox(height: 16),
+                    AppPhoneField(name: 'phone'),
                   ],
                 ),
               ),

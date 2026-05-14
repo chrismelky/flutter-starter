@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:go_router/go_router.dart';
 import 'package:retail_pos/core/providers/core_providers.dart';
+import 'package:retail_pos/core/widgets/inputs/inputs.dart';
 import 'package:retail_pos/features/auth/data/auth_repository.dart';
 
 class VerificationScreen extends ConsumerStatefulWidget {
@@ -52,15 +52,16 @@ class _VerificationScreenState extends ConsumerState<VerificationScreen> {
   Future<void> _onVerify() async {
     if (!(_formKey.currentState?.saveAndValidate() ?? false)) return;
 
-    final code = (_formKey.currentState!.value['otp_code'] as String).trim();
+    final code =
+        (_formKey.currentState!.value['otp_code'] as String).trim();
 
     setState(() => _isLoading = true);
     try {
       final user = await ref.read(authRepositoryProvider).verifyOtp(
-        phone: widget.phone,
-        name: widget.name,
-        code: code,
-      );
+            phone: widget.phone,
+            name: widget.name,
+            code: code,
+          );
       if (mounted) {
         ref.read(currentUserProvider.notifier).state = user;
         context.go('/home');
@@ -140,32 +141,10 @@ class _VerificationScreenState extends ConsumerState<VerificationScreen> {
               const SizedBox(height: 40),
               FormBuilder(
                 key: _formKey,
-                child: FormBuilderTextField(
+                child: AppPinField(
                   name: 'otp_code',
+                  length: 6,
                   autofocus: true,
-                  keyboardType: TextInputType.number,
-                  maxLength: 6,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 28,
-                    letterSpacing: 10,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: 'Verification Code',
-                    hintText: '000000',
-                    counterText: '',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  validator: FormBuilderValidators.compose([
-                    FormBuilderValidators.required(),
-                    FormBuilderValidators.equalLength(6,
-                        errorText: 'Code must be exactly 6 digits'),
-                    FormBuilderValidators.numeric(
-                        errorText: 'Code must contain digits only'),
-                  ]),
                 ),
               ),
               const SizedBox(height: 32),
@@ -190,11 +169,13 @@ class _VerificationScreenState extends ConsumerState<VerificationScreen> {
                 child: _resendCooldown > 0
                     ? Text(
                         'Resend code in ${_resendCooldown}s',
-                        style: TextStyle(color: colorScheme.onSurfaceVariant),
+                        style: TextStyle(
+                            color: colorScheme.onSurfaceVariant),
                       )
                     : TextButton(
                         onPressed: _onResend,
-                        child: const Text("Didn't receive a code? Resend"),
+                        child:
+                            const Text("Didn't receive a code? Resend"),
                       ),
               ),
             ],
